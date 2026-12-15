@@ -22,7 +22,7 @@ Read the layer structure, not a screenshot: Auto Layout, Frames, Vectors, colour
 |---|---|
 | Frame, Group | `Frame` (main panels: `CanvasGroup`, see cost note) |
 | Auto Layout (row / column / wrap) | `UIListLayout` / `UIGridLayout` + `UIPadding` (gap = `Padding`, as scale) |
-| Fill, gradient fill | `BackgroundColor3`; gradient on a Frame or Image child via `UIGradient` |
+| Fill | `BackgroundColor3` + `BackgroundTransparency` (flat). A gradient only when the reference clearly shows one, on a Frame child via `UIGradient` |
 | Stroke | `UIStroke` (thickness is pixels: keep 1 to 2) |
 | Corner radius | `UICorner` (use a scale value so it follows size) |
 | Component variants: Default, Hover, Pressed, Disabled | button states driven by `templates/UIAnimator.luau`; Disabled = `AutoButtonColor=false` plus dimmer colours |
@@ -50,8 +50,9 @@ an id. The user uploads their own art; do not call `upload_image` on reference s
 3. Layout by `UIListLayout`, `UIGridLayout`, `UIPadding`. No hand-placed rows.
 4. Main panels are `CanvasGroup` (one fade for the whole panel). Cost: it renders to a texture, so only main panels, never
    nested, never one per list item.
-5. Depth: `UICorner`, a thin `UIStroke`, a `UIGradient` on Frames or Images. NEVER on a `TextButton` (house rule).
-   A shimmer on a button is a child `Frame` named `Shine` with the gradient, clipped by the button.
+5. Depth: `UICorner` and one thin `UIStroke`. Default surfaces are flat translucent fills. Do not add sheen strips,
+   gradient strokes, shimmer, rotating gradients, glow or textured images unless the user's reference shows them.
+   Top Roblox games (TSB, JJS) keep the HUD flat and put the spectacle in world VFX. Never a `UIGradient` on a `TextButton`.
 6. `TextScaled = true` always paired with `UITextSizeConstraint` (MaxTextSize set).
 7. Colours: 60-30-10, no `#000000`, no raw neon (s>0.9 and v>0.9), no cold slate boxes `#10131A`/`#11141B`/`#181D27`,
    no Unicode emoji, no 1 px neon border. Palettes: `izmarit-animation/ref/palettes-kits-studies.md`.
@@ -66,18 +67,19 @@ adding a tag, not by new code.
 
 | Moment | Rule |
 |---|---|
-| Panel enter | `UIScale` 0.85 to 1, `Back` Out, 0.35 s, plus `CanvasGroup.GroupTransparency` 1 to 0 (Quad, 0.25 s) |
-| Panel exit | reverse, `Back` In, 0.2 s, then `Visible = false` (a newer `show` cancels it) |
-| Hover (mouse only) | `UIScale` 1.05, `UIStroke` brighter, `Shine` gradient `Offset` -1 to 1 |
-| Press | `UIScale` 0.94 (Quad, 0.08 s), release back with `Back` Out |
-| Ambient | `UIGradient.Rotation` +25 deg/s on tagged rarity frames and key buttons (one shared Heartbeat connection) |
+| Panel enter | `UIScale` 0.95 to 1, `Back` Out, 0.3 s, plus `CanvasGroup.GroupTransparency` 1 to 0 (Quad, 0.25 s) |
+| Panel exit | Quad Out, 0.15 s (shorter than enter, never ease-in), then `Visible = false` (a newer `show` cancels it) |
+| Hover (mouse only) | `UIScale` 1.04, `UIStroke` brighter. No sweep |
+| Press | `UIScale` 0.96 (Quad, 0.08 s), release back with `Back` Out |
 | Sound | `hover`, `click`, `open`, `close` Sound objects, short, soft, high-pitched. Ids are config values |
+
+For rolling counters, toasts, drag sheets and staged entrances use `templates/MotionKit.luau`. It holds only functional motion; do not add decorative loops to it.
 
 Sound ids: never guess. With Studio access search with `search_asset`, pick short UI sounds, record the id and the
 creator in the study note. Without it, leave the ids empty (silent) and list them as missing.
 
-Tags: `UIButton` (TextButton/ImageButton), `UIAmbient` (Frame/ImageLabel with a UIGradient child).
-For full-screen menus follow `ref/menu-motion.md` and mount `templates/MenuBackdrop.luau` behind the controls. Skip UIAmbient on these screens. Call the returned cleanup function on teardown.
+Tags: `UIButton` (TextButton/ImageButton). The template still supports an optional `Shine` child and a `UIAmbient` tag. Use them only when the user's reference shows a sweep or rotating rarity frame.
+For full-screen menus follow `ref/menu-motion.md` and mount `templates/MenuBackdrop.luau` behind the controls. Call the returned cleanup function on teardown.
 
 Lighting and effects (glow, shadow, sparks, vignette, menu blur/bloom, lit icons): `ref/lighting-fx.md` for the rules,
 `templates/UIFx.luau` for the code. Same cleanup rule: every `UIFx` loop returns a stop function; call it on hide.

@@ -1,10 +1,6 @@
 # AirHUD integration
 
-A self-contained client ModuleScript. The default numbered layout has a translucent mode meter and three action slots. The health bar shares the width of the action group. No action is sent to the server. Supply the game's existing input handlers.
-
-## Motion feedback
-
-A delayed fill tracks recent damage. Healing sweeps once across the remaining health. Crossing 100 percent triggers a second sweep on the charge meter. A numbered move briefly lights up when its cooldown ends. The effect stays inside the existing slot. The button bounds and label anchors stay fixed. Reduced motion and preview mode suppress these cues.
+A self-contained client ModuleScript. The default numbered layout follows the battlegrounds genre: three square translucent slots at bottom centre, a mode gauge exactly as wide as the slot row above them, and a small health pill at the top right. Every surface is a flat translucent fill with one thin outline. There is no sheen, gradient stroke or glow. No action is sent to the server. Supply the game's existing input handlers.
 
 ## Try the sample
 

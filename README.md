@@ -2,19 +2,70 @@
 
 # Izmarit Ultimate UI
 
-**Design Roblox interfaces with your coding agent. Ship editable Luau.**
+**A Roblox UI skill for coding agents, with a playable arena demo and editable Luau.**
 
-[Install](#install) · [In-game gallery](#in-game-gallery) · [Studio demos](#studio-demos) · [Reference workflow](#reference-workflow) · [Releases](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases)
+[Download RIFT](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RIFT.rbxmx) · [Install the skill](#install-the-skill) · [Get the icons](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RiftIcons.rbxmx) · [Release notes](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest)
 
-<img src="media/menu.gif" width="900" alt="RIFT Battlegrounds in Roblox Studio. A gold highlight moves between Play, Fighters, Shop and Settings as a light ring expands behind the avatar.">
+<img src="media/arena.gif" width="900" alt="RIFT in Roblox Studio, moving from the fighter dropdown to settings, controls and emote slots.">
 
-*RIFT Battlegrounds · Recorded in Roblox Studio Play mode*
+*RIFT Arena · Recorded in Roblox Studio Play mode*
 
 </div>
 
-Start with a game idea, a screenshot, or a gameplay clip. Izmarit gives your agent a way to study the layout, build individual controls, and catch issues like overlapping labels and changing hit areas. The kit includes **14 Luau files**, **16 ability icons**, **two playable demos**, and a searchable index of **407 games**.
+Izmarit helps a coding agent turn a screenshot, gameplay clip or design brief into a Roblox interface. It covers layout measurements, typography, motion, input and testing. The reference index links to **407 games**. The included RIFT model lets you try the interface without installing an agent.
 
-## Install
+## Try RIFT in Studio
+
+1. Download [RIFT.rbxmx](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RIFT.rbxmx) and open a blank place in Roblox Studio.
+2. In **Explorer**, right-click **StarterGui**, choose **Insert from File**, and select the model. Check that **RIFT** is directly under **StarterGui**.
+3. Press **Play**. Open **Characters** to change fighters or **Shop** to preview an emote.
+
+The model includes its own icons and client scripts. Use a single copy. The standalone demo simulates combat inputs and cooldowns. It has no server combat system, purchases or persistent inventory. The recordings show the same interface connected to a test game.
+
+| Control | Action |
+| --- | --- |
+| **1**, **2**, **3** | Start a move cooldown and build charge |
+| **G** | Spend a full ultimate meter |
+| **M1** | Try the basic attack input |
+| **Locker** → **B** | Assign four reactions, then open the wheel |
+| **Backspace** or click outside | Close the active panel |
+
+[Complete arena pack](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RIFT-Arena.zip) includes the model, separate icon module, editable Blender rig, motion keys and preview footage.
+
+## Inside the arena
+
+### Emote shop
+
+<img src="media/emotes.gif" width="850" alt="A player previews Wave, Victory and Groove on a private avatar copy beside illustrated emote cards.">
+
+Try six gestures on a copy of your avatar. Search by name, mark favorites and assign reactions to the wheel. Prices are illustrative. The preview leaves the live character untouched.
+
+[Emote illustrations and posing](templates/RiftEmotes.luau) · [Blender motion keys](templates/RiftMotion.luau) · [Panel logic](templates/RiftArena.luau)
+
+### Combat HUD
+
+<img src="media/cooldowns.gif" width="640" alt="Three numbered abilities recover independently beside the basic attack tile.">
+
+<img src="media/ultimate.jpg" width="640" alt="The charged Crimson Ruin meter turns red and displays Press G to activate.">
+
+The four tiles keep the key, name and countdown in separate positions. At full charge, the meter replaces the percentage with the activation prompt. The RIFT layout keeps health hidden.
+
+[Dock source](templates/RiftDock.luau) · [Layout and testing guide](ref/arena-overlay.md)
+
+### Rift Ink · 18 vector icons
+
+<img src="media/ink-icons.jpg" width="900" alt="Eighteen original vector icons for navigation, controls and gestures.">
+
+For a separate project, insert [RiftIcons.rbxmx](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RiftIcons.rbxmx) under **ReplicatedStorage**. Add a LocalScript to a 44 × 44 button.
+
+```luau
+local Icons = require(game:GetService("ReplicatedStorage"):WaitForChild("RiftIcons"))
+Icons.draw(script.Parent, "Shop", 11, 11, 22)
+```
+
+Edit the [24-unit paths](templates/RiftIcons.luau) to change the silhouettes. No image uploads are required.
+
+## Install the skill
 
 Run this in your project folder with Node.js and npm installed. One command sets up **Codex, Claude Code, Cursor, and Gemini CLI** for that project.
 
@@ -24,7 +75,7 @@ npx --yes skills@1.11.0 add Pembiskaan/izmarit-ultimate-ui -a codex claude-code 
 
 Start a new agent session in the same project. Try this first.
 
-> Use izmarit-ultimate-ui to build a three-move Roblox HUD. Keep health above the ultimate meter and reserve a separate space for cooldowns. Test the longest move name on bright and dark backgrounds.
+> Use izmarit-ultimate-ui to build an arena HUD from my reference. Keep the center clear, separate cooldowns from labels and test the longest move name at three UI scales.
 
 <details>
 <summary><strong>Other assistants, global installation, and Python tools</strong></summary>
@@ -53,35 +104,7 @@ Direct edits and Play tests require an assistant connected to Roblox Studio thro
 
 </details>
 
-## In-game gallery
-
-### Menu · Follow the selection
-
-The angled highlight moves while each button’s clickable area stays fixed. A short pulse behind the character echoes a focus change. The backdrop stays quiet behind the text.
-
-[Menu animation guide](ref/menu-motion.md) · [Character stage](templates/FighterStage.luau) · [UI audio](templates/InterfaceAudio.luau)
-
-### Shop · Preview before equipping
-
-The outline follows the preview. The check stays on the equipped material until the player confirms. Watch it move from Sunbreak to Moonveil and back.
-
-<p align="center"><img src="media/shop.gif" width="864" alt="Skin Shop cycles through Glacier, Oxblood and Moonveil, equips Moonveil, then returns to Sunbreak."></p>
-
-[Skin shop integration](ref/skin-shop.md) · [Four material themes](templates/RiftSkins.luau)
-
-### Combat · Read the next move
-
-The three move names stay in place as the cooldowns run. A delayed health trail shows recent damage. A single light sweep signals healing or a full ultimate meter.
-
-<p align="center"><img src="media/hud.gif" width="672" alt="AirHUD shows three cooldowns, health falling and recovering, and the ultimate meter reaching MAX."></p>
-
-[HUD integration](ref/air-hud.md) · [AirHUD source](templates/AirHUD.luau) · [Layout review](ref/anti-slop.md)
-
-All three clips were captured in Studio. The HUD close-up uses simulated values to demonstrate the states. The RIFT menu and shop show a game-specific integration. The downloads below include the reusable components and two standalone demos.
-
-## Studio demos
-
-Insert **one** model under **StarterGui** in a blank Roblox Studio place and press **Play**.
+## More Studio examples
 
 | Download | What to try |
 | --- | --- |
@@ -96,6 +119,15 @@ Insert **one** model under **StarterGui** in a blank Roblox Studio place and pre
 Change the ScreenGui’s `Title` and `Subtitle` attributes to customize the heading. [Read the setup guide](ref/dusk-kit.md).
 
 </details>
+
+## Build from source
+
+From a repository checkout with Python 3.11+, rebuild both RIFT models and verify their embedded scripts.
+
+```sh
+python -I tools/build_rift.py
+python -I tools/build_rift.py --check
+```
 
 ## Reference workflow
 

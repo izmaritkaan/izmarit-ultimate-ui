@@ -111,7 +111,7 @@ function M.decorate(menu)
 		ticks[i]=mark
 	end
 	local function pulse(t)
-		if not menu.Enabled or Gui.ReducedMotionEnabled then return end
+		if not menu.Enabled or not scene.Visible or Gui.ReducedMotionEnabled then return end
 		ring.Size=near(0.98,0.98)
 		border.Transparency=0.24
 		border.Color=t.paper
@@ -130,7 +130,7 @@ function M.decorate(menu)
 	end
 	local clock=0
 	local con=Run.RenderStepped:Connect(function(dt)
-		if not menu.Enabled or Gui.ReducedMotionEnabled then return end
+		if not menu.Enabled or not scene.Visible or Gui.ReducedMotionEnabled then return end
 		clock+=dt
 		orbit.Rotation=(clock*2.1)%360
 		for i,slash in runes do

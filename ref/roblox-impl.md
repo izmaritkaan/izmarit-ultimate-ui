@@ -22,8 +22,8 @@ Only touch a place when the user says so (SKILL.md section 4).
 
 ## Motion
 
-- `TweenService` for fades and one-offs; a small spring helper or `spr` / Ripple / Fusion for movement and scale.
-- Recipes: `izmarit-animation/ref/ui-gfx.md` section 3. House values (see `ref/build-workflow.md` section 5): press 0.94 in 80 ms then Back-Out 200 ms; hover 1.05; ready pop 1.12; enter UIScale 0.85 -> 1 Back-Out 350 ms with GroupTransparency 1 -> 0, staggered 50 ms.
+- `TweenService` for fades and one-offs; a small spring helper or `spr` / Ripple / Fusion for movement and scale. Their spring units differ: convert with the table in `ref/ui-kit-craft.md`.
+- House values live in `ref/build-workflow.md` section 5 and `templates/UIAnimator.luau`: enter UIScale 0.95 -> 1 Back Out 0.3 s with GroupTransparency 1 -> 0; exit Quad Out 0.15 s; hover 1.04 (mouse only); press 0.96 in 80 ms, release Back Out 0.2 s. Staged entrances use `MotionKit.enter`.
 - Bars: live fill and a delayed lag fill behind it. Numbers count up with a Heartbeat step, not a tween on text.
 - Cooldown overlay: tween Size Y from 1 to 0 linearly over the cooldown, countdown text from a Heartbeat loop. Cap text updates to 0.1 s.
 - Pool damage numbers and toasts; do not Instance.new per event at high rates.

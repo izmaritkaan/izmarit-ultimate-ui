@@ -4,13 +4,13 @@ For each element: structure (back to front), states, motion, Roblox note. Timing
 study note and tune in your own playtest. Motion vocabulary lives in `izmarit-animation/ref/ui-gfx.md` section 3.
 
 ## Health / resource bar
-- Back to front: ink backing, damage-lag bar (pale, delayed), live fill, highlight strip, optional frame + icon cap.
-- States: full idle (calm), taking damage (live drops instantly, lag bar follows after ~0.4 s over ~0.5 s), low (<25 %: slow pulse on fill, not on frame), heal (fill grows, soft glow).
-- Roblox uses rectangular clipping. Round the track, fill, trail and highlight separately. Use an arc for a circular dial and inspect a partial state. For bar-only requests omit all text and use a translucent track above the ability keys. Cancel any delayed trail on healing or respawn.
+- Back to front: translucent track, damage-lag bar (pale, delayed), live flat fill. Battlegrounds use a small pill at the top right whose colour moves green, yellow, red. No highlight strip, frame or icon cap unless the reference shows one.
+- States: full idle (calm), taking damage (live drops instantly, lag bar follows after ~0.4 s over ~0.5 s), low (<25 %: slow pulse on fill, not on frame), heal (fill grows, no glow).
+- Roblox uses rectangular clipping. Round the track, fill and trail separately. Use an arc for a circular dial and inspect a partial state. For bar-only requests omit all text and use a translucent track above the ability keys. Cancel any delayed trail on healing or respawn.
 
 ## Skill / ability bar
-- Slot: shadow, body, icon, cooldown overlay (shrinks top-down), countdown text, key tab, press-flash.
-- States: ready (idle pulse on accent), pressed (scale 0.92 -> 1 with overshoot + flash), cooling (overlay + number), ready-again (pop 1.12 + accent flash), unavailable (desaturated, no pulse).
+- Slot: flat translucent body, key number on the top edge, centred name, cooldown fill in the move's colour draining top-down. Seconds and icons are optional. See the battlegrounds table in `studies/hud-motion.md`.
+- States: ready (still, no idle pulse), pressed (scale 0.94 -> 1, 0.16 s), cooling (fill drains), ready-again (pop 1.1 -> 1, 0.24 s), unavailable (dimmed). Labels never move between states.
 - Lessons from the first build: countdown text must not sit on the icon (reserve a text strip or dim the icon); key tab >= 34x20 px; give the bar a DisplayOrder above menus that dim the screen but below modal dialogs.
 - Input: keyboard/gamepad via Input Action System, click and touch via the button's `Activated`.
 

@@ -54,7 +54,10 @@ local function pose(model, clips, name, time)
 			o.LocalTransparencyModifier=0
 			o.CanCollide=false
 		elseif o:IsA("JointInstance") and o.Part0 and o.Part1 then
-			table.insert(joints,o)
+			table.insert(joints,{o.Part0,o.Part1,o.C0,o.C1,o:IsA("Motor6D")})
+		elseif (o:IsA("AnimationConstraint") or o:IsA("RigidConstraint")) and o.Attachment0 and o.Attachment1 then
+			local a,b=o.Attachment0,o.Attachment1
+			table.insert(joints,{a.Parent,b.Parent,a.CFrame,b.CFrame,o:IsA("AnimationConstraint")})
 		end
 	end
 	local root = model:FindFirstChild("HumanoidRootPart")
@@ -64,9 +67,23 @@ local function pose(model, clips, name, time)
 	for _=1,12 do
 		local changed=false
 		for _,j in joints do
-			local a,b=j.Part0,j.Part1
-			local transform = if j:IsA("Motor6D") then transforms[b.Name] or CFrame.identity else CFrame.identity
-			local relative = j.C0 * transform * j.C1:Inverse()
+			local a,b,c0,c1,poseable=table.unpack(j)
+			local transform = if poseable then transforms[b.Name] or CFrame.identity else CFrame.identity
+			-- A neutral guard for places that have no uploaded animation clips.
+			if not closest and poseable then
+				local side=if b.Name:find("Right") then 1 else -1
+				local lead=if name=="Rift_Kor2" or name=="Rift_Vex3" then 1 else -1
+				if b.Name:find("UpperArm") or b.Name:find(" Arm") then
+					local a=if lead==side then 0.92 else 0.43
+					local basis=c0.Rotation
+					transform=basis:Inverse()*CFrame.Angles(a,0,side*0.24)*basis
+				elseif b.Name:find("LowerArm") then
+					transform=CFrame.Angles(1.12,0,0)
+				elseif b.Name=="Head" then
+					transform=CFrame.Angles(0,-0.13*lead,0)
+				end
+			end
+			local relative = c0 * transform * c1:Inverse()
 			if done[a] and not done[b] then
 				b.CFrame=a.CFrame * relative
 				done[b]=true
@@ -192,15 +209,23 @@ function Stage.mount(screen, clips)
 	local function delayed()
 		task.delay(0.35,function() if alive then rebuild() end end)
 	end
-	connect(player.CharacterAdded,delayed)
+	-- Appearance can finish streaming after both character events have fired.
+	local function awaitRig(char)
+		task.spawn(function()
+			local root=char:WaitForChild("HumanoidRootPart",12)
+			local head=char:WaitForChild("Head",12)
+			if alive and root and head and player.Character==char then rebuild() end
+		end)
+	end
+	connect(player.CharacterAdded,awaitRig)
+	if player.Character then awaitRig(player.Character) end
 	connect(player.CharacterAppearanceLoaded,delayed)
 	connect(screen:GetPropertyChangedSignal("Enabled"),function()
 		if screen.Enabled then rebuild() end
 	end)
-	rebuild()
 	local clock, kick=0,0
 	local function step(dt)
-		if not screen.Enabled then return end
+		if not screen.Enabled or not scene.Visible then return end
 		if GuiService.ReducedMotionEnabled then kick=0 else clock+=dt end
 		kick=math.max(0,kick-dt*3)
 		local angle=yaw+math.sin(clock*0.63)*0.055

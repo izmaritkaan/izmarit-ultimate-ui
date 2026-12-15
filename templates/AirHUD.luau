@@ -20,6 +20,16 @@ end
 local function tween(o,d,props)
 	TS:Create(o,TweenInfo.new(if Gui.ReducedMotionEnabled then 0 else d,Enum.EasingStyle.Quint),props):Play()
 end
+-- Glass: one dark tone, see-through, with one thin light edge. No sheen or gradient.
+-- Focus changes opacity, not hue. Colour is reserved for state (accent = ready/charged).
+local GLASS={tone=rgb("1D1B21"),rest=0.5,focus=0.34,edge=0.62,hot=0.22}
+local DAMAGE=rgb("FF756E")
+local function glass(parent,name,x,y,w,h,radius)
+	local g=frame(parent,name,x,y,w,h,GLASS.tone,GLASS.rest)
+	new("UICorner",{CornerRadius=radius},g)
+	local edge=new("UIStroke",{Color=paper,Thickness=1.5,Transparency=GLASS.edge},g)
+	return g,edge
+end
 local function label(p,name,x,y,w,h,size,font)
 	local l=new("TextLabel",{Name=name,BackgroundTransparency=1,Position=px(x,y),Size=px(w,h),
 		Text="",TextScaled=true,FontFace=font,TextColor3=paper,ZIndex=7},p)
@@ -190,58 +200,47 @@ local function paintSkill(u,kit,index)
 	end
 end
 
+-- Numbered layout, measured from TSB, Jujutsu Shenanigans and Heroes Battlegrounds footage:
+-- one gauge exactly as wide as the action row, the mode name riding its top edge, square
+-- see-through tiles with the key on the top edge and the name fixed in the centre. Recovery is
+-- a fill that drains inside the tile. Health lives top-right, away from the action cluster.
+local TILE,GAP,BAR,TOP=84,6,12,46
+local ROW=TILE*3+GAP*2
 local M={}
 function M.mount(host,options)
 	local opt=options or {}
 	local classic=opt.icons~=true
-	local row=frame(host,"CombatDock",0,0,372,if classic then 124 else 119)
+	local width=if classic then ROW else 372
+	local row=frame(host,"CombatDock",0,0,width,if classic then TOP+TILE else 119)
 	row.AnchorPoint=Vector2.new(0.5,1)
-	row.Position=UDim2.new(0.5,0,1,-14)
+	row.Position=UDim2.new(0.5,0,1,-18)
 	local scale=new("UIScale",{},row)
-	local controls=frame(row,"AbilityDials",0,0,372,119)
-	local hp=frame(row,"Health",0,0,240,10,ink,0.38)
-	hp.AnchorPoint=Vector2.new(0.5,0)
-	hp.Position=UDim2.new(0.5,0,0,-14)
+	local controls=frame(row,"AbilityDials",0,0,width,if classic then TOP+TILE else 119)
+	-- Health: same glass, top-right like the genre. Paper while healthy; red only for damage.
+	local hp=glass(host,"Health",0,0,220,BAR,UDim.new(0.5,0))
+	hp.AnchorPoint=Vector2.new(1,0)
+	hp.Position=UDim2.new(1,-18,0,18)
 	hp.Visible=not opt.preview
-	
-	new("UIStroke",{Thickness=1.45,Color=ink,Transparency=0.2},hp)
-	local lost=frame(hp,"Lost",0,0,0,10,paper,0.36)
-	local life=frame(hp,"Remaining",0,0,0,10,paper,0.1)
-	for _,o in {hp,lost,life} do new("UICorner",{CornerRadius=UDim.new(0.5,0)},o) end
-	new("UIGradient",{Rotation=90,Color=ColorSequence.new({
-		ColorSequenceKeypoint.new(0,rgb("FFFFFF")),ColorSequenceKeypoint.new(0.55,rgb("F4FFFA")),
-		ColorSequenceKeypoint.new(1,rgb("ABBFC4"))})},life)
-	-- A single sweep per event. No loop or extra render connection.
-	local function sheen(surface)
-		local gloss=frame(surface,"Sweep",0,0,0,0,paper,0.32)
-		gloss.Size=UDim2.fromScale(1,1)
-		gloss.ZIndex=surface.ZIndex+1
-		new("UICorner",{CornerRadius=UDim.new(0.5,0)},gloss)
-		local g=new("UIGradient",{Rotation=18,Offset=Vector2.new(-1.4,0),
-			Transparency=NumberSequence.new({
-				NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.36,1),
-				NumberSequenceKeypoint.new(0.49,0),NumberSequenceKeypoint.new(0.62,1),
-				NumberSequenceKeypoint.new(1,1)})},gloss)
-		local active
-		return function(show)
-			if active then active:Cancel() active=nil end
-			g.Offset=Vector2.new(-1.4,0)
-			if not show or Gui.ReducedMotionEnabled or opt.preview then return end
-			active=TS:Create(g,TweenInfo.new(0.58,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut),{Offset=Vector2.new(1.4,0)})
-			active:Play()
-		end
+	local hpScale=new("UIScale",{},hp)
+	local lost=frame(hp,"Lost",0,0,0,BAR,DAMAGE,0.25)
+	local life=frame(hp,"Remaining",0,0,0,BAR,paper,0.08)
+	for _,o in {lost,life} do
+		o.Size=UDim2.fromScale(0,1)
+		new("UICorner",{CornerRadius=UDim.new(0.5,0)},o)
 	end
-	local heal=sheen(life)
 	local slots={}
 	local api={root=row,health=hp,scale=scale,slots=slots}
-	local accent=opt.accent or rgb("F2ECD9")
+	local accent=opt.accent or rgb("F4B860")
 	local function style(u)
 		local on=u.focus or (u.ult and u.ready)
 		if classic then
-			u.key.TextColor3=paper
-			u.title.TextColor3=if u.ult and u.ready then accent else paper
-			u.cd.TextColor3=paper
-			if u.tile then tween(u.tile,0.12,{BackgroundTransparency=if u.focus then 0.4 else 0.61}) end
+			local charged=u.ult and u.ready
+			u.key.TextColor3=if u.focus or charged then accent else paper
+			u.title.TextColor3=if charged then accent else paper
+			u.cd.TextColor3=if charged then accent else paper
+			u.edge.Color=if charged then accent else paper
+			tween(u.glass,0.12,{BackgroundTransparency=if u.focus then GLASS.focus else GLASS.rest})
+			tween(u.edge,0.12,{Transparency=if u.focus or charged then GLASS.hot else GLASS.edge})
 			return
 		end
 		u.key.TextColor3=if on then accent else paper
@@ -258,11 +257,15 @@ function M.mount(host,options)
 		local h=if classic then (if ult then 44 else 72) elseif ult then 39 else 73
 		local hold=frame(controls,name,if ult then 28 else (i-1)*127,if ult then 0 else 45,w,h)
 		if classic then
-			hold.Position=if ult then px(40,0) else px(66+(i-1)*82,52)
+			-- Tiles pop from their centre; the gauge row stays still.
+			w,h=if ult then ROW else TILE,if ult then TOP-14 else TILE
+			hold.Size=px(w,h)
+			hold.AnchorPoint=if ult then Vector2.zero else Vector2.new(0.5,0.5)
+			hold.Position=if ult then px(0,0) else px((i-1)*(TILE+GAP)+TILE/2,TOP+TILE/2)
 		end
 		local b=new("TextButton",{Name="Trigger",Text="",BackgroundTransparency=1,AutoButtonColor=false,
 			Size=UDim2.fromScale(1,1),Interactable=not opt.preview,Selectable=not opt.preview},hold)
-		local u={btn=b,ult=ult,focus=false}
+		local u={btn=b,ult=ult,focus=false,name=""}
 		slots[i]=u
 		u.key=label(hold,"Key",if ult then 1 else 10,if ult then 4 else 1,28,21,16,body)
 		u.key.Text=if ult then "G" else tostring(i)
@@ -274,50 +277,69 @@ function M.mount(host,options)
 		u.cd=label(b,"Readout",if ult then 262 else 25,if ult then 3 else 0,if ult then 54 else 68,if ult then 23 else 41,if ult then 16 else 30,if ult then body else title)
 		if classic then
 			u.gl.Visible=false
-			u.sc.Parent=u.title
-			u.title.AnchorPoint=Vector2.new(0.5,0.5)
-			u.key.AnchorPoint=Vector2.new(0.5,0.5)
-			u.key.Position=if ult then px(17,31) else px(38,4)
-			u.key.UIStroke.Thickness=1.2
-			u.key.UITextSizeConstraint.MaxTextSize=14
-			u.title.UIStroke.Thickness=if ult then 1.5 else 1.1
-			u.title.Position=if ult then px(146,10) else px(38,36)
-			u.title.Size=if ult then px(230,23) else px(70,37)
+			u.sc.Parent=if ult then u.title else hold
+			-- Fixed type sizes (TextScaled shrank two-line names to ~9 px). Every label is centred on
+			-- its own anchor so nothing shifts when text or state changes.
+			for _,l in {u.key,u.title,u.cd} do
+				l.TextScaled=false
+				l.AnchorPoint=Vector2.new(0.5,0.5)
+			end
+			u.key.FontFace=Font.new(Font.fromEnum(Enum.Font.BuilderSansExtraBold).Family,Enum.FontWeight.Heavy)
+			u.key.TextSize=17
+			u.key.Size=px(26,20)
 			u.title.TextWrapped=not ult
-			if ult then
-				u.title.FontFace=Font.new(Font.fromEnum(Enum.Font.BuilderSansExtraBold).Family,Enum.FontWeight.Heavy,Enum.FontStyle.Italic)
-				u.title.TextScaled=false
-				u.title.TextSize=17
-				u.title.Size=px(248,25)
-				u.title.TextScaled=true
-				u.title.TextWrapped=false
-			end
-			u.title.UITextSizeConstraint.MaxTextSize=if ult then 17 else 15
-			if not ult then u.title.UITextSizeConstraint.MinTextSize=10 end
-			u.cd.Position=if ult then px(246,20) else px(0,54)
-			u.cd.Size=if ult then px(44,22) else px(76,18)
-			u.cd.UITextSizeConstraint.MaxTextSize=12
 			u.cd.UIStroke.Thickness=1
-			if not ult then
-				u.tile=frame(b,"Surface",0,0,w,h,ink,0.61)
-				u.recovery=frame(b,"Recovery",0,h,w,0,rgb("983838"),0.48)
+			if ult then
+				-- Gauge row: key left, mode name centred on the bar's top edge, charge right.
+				local bar=h-BAR
+				u.key.AnchorPoint=Vector2.new(0,0.5)
+				u.key.Position=px(0,bar-3)
+				u.key.TextXAlignment=Enum.TextXAlignment.Left
+				u.title.FontFace=Font.new(Font.fromEnum(Enum.Font.BuilderSansExtraBold).Family,Enum.FontWeight.Heavy,Enum.FontStyle.Italic)
+				u.title.Position=px(w/2,bar-3)
+				u.title.Size=px(w-96,22)
+				u.title.TextSize=19
+				u.cd.AnchorPoint=Vector2.new(1,0.5)
+				u.cd.Position=px(w,bar-3)
+				u.cd.Size=px(44,16)
+				u.cd.TextSize=13
+				u.cd.TextXAlignment=Enum.TextXAlignment.Right
+				u.glass,u.edge=glass(b,"Progress",0,bar,w,BAR,UDim.new(0.5,0))
+				u.fill=frame(u.glass,"Fill",0,0,0,BAR,accent,0.12)
+				u.fill.Size=UDim2.fromScale(0,1)
+				new("UICorner",{CornerRadius=UDim.new(0.5,0)},u.fill)
+			else
+				-- Tile: key straddles the top edge, name owns the centre, seconds sit low and small.
+				u.key.Position=px(w/2,0)
+				u.title.Position=px(w/2,h/2-2)
+				u.title.Size=px(w-8,38)
+				u.title.TextSize=14
+				u.title.UIStroke.Thickness=1.2
+				u.title.UIStroke.Transparency=0.25
+				u.cd.AnchorPoint=Vector2.new(0.5,1)
+				u.cd.Position=px(w/2,h-4)
+				u.cd.Size=px(w-8,14)
+				u.cd.TextSize=13
+				u.cd.FontFace=body
+				u.glass,u.edge=glass(b,"Surface",0,0,w,h,UDim.new(0,6))
+				-- Recovery: the kit colour fills the tile and drains downward as the move comes back.
+				u.recovery=frame(u.glass,"Recovery",0,0,0,0,accent,0.42)
 				u.recovery.AnchorPoint=Vector2.new(0,1)
+				u.recovery.Position=UDim2.fromScale(0,1)
+				u.recovery.Size=UDim2.fromScale(1,0)
 				u.recovery.ZIndex=2
+				new("UICorner",{CornerRadius=UDim.new(0,6)},u.recovery)
 			end
-		end
-		if ult then
-			local track=frame(b,"Progress",0,if classic then 24 else 31,w,if classic then 14 else 5,ink,0.53)
+		elseif ult then
+			local track=frame(b,"Progress",0,31,w,5,ink,0.53)
 			new("UIStroke",{Color=ink,Transparency=0.28,Thickness=1},track)
 			u.fill=frame(track,"Fill",0,0,0,5,accent,0.09)
-			u.sweep=sheen(u.fill)
-			if classic then
-				u.fill.BackgroundTransparency=0.35
-			else for _,o in {track,u.fill} do new("UICorner",{CornerRadius=UDim.new(0.5,0)},o) end end
+			for _,o in {track,u.fill} do new("UICorner",{CornerRadius=UDim.new(0.5,0)},o) end
 		end
 		local function focus(value)
 			u.focus=value
 			style(u)
-			tween(u.sc,0.15,{Scale=if value and not Gui.ReducedMotionEnabled then 1.12 else 1})
+			tween(u.sc,0.15,{Scale=if value and not Gui.ReducedMotionEnabled then 1.05 else 1})
 		end
 		u.focusHook=focus
 		if not opt.preview then
@@ -331,7 +353,8 @@ function M.mount(host,options)
 	function api:setKit(kit,names)
 		assert((classic or SKILL_ART[kit]) and #names==4,"Use Kor, Seren, Vex or Tala and four labels")
 		for i,u in slots do
-			u.title.Text=if classic and i==4 then string.upper(names[i]) elseif classic then (names[i]:gsub(" ","\n",1)) else names[i]
+			u.name=names[i]
+			u.title.Text=if classic and i==4 then string.upper(names[i]) else names[i]
 			if not classic then paintSkill(u,kit,i) end
 			style(u)
 		end
@@ -347,8 +370,8 @@ function M.mount(host,options)
 	function api:press(i)
 		local u=slots[i]
 		if not u.ready or Gui.ReducedMotionEnabled then return end
-		u.sc.Scale=0.82
-		tween(u.sc,0.18,{Scale=if u.focus then 1.12 else 1})
+		u.sc.Scale=0.94
+		tween(u.sc,0.16,{Scale=if u.focus then 1.05 else 1})
 	end
 	function api:update(i,value,duration)
 		local u=slots[i]
@@ -357,7 +380,7 @@ function M.mount(host,options)
 		if u.recovery then
 			if value<=0 then u.duration=nil else u.duration=math.max(duration or 0,u.duration or 0,value) end
 			local height=math.ceil(math.clamp(value/(u.duration or 1),0,1)*72)
-			if height~=u.height then u.height=height u.recovery.Size=px(76,height) end
+			if height~=u.height then u.height=height u.recovery.Size=UDim2.fromScale(1,height/72) end
 		end
 		if step==u.step then return end
 		u.step=step
@@ -370,28 +393,27 @@ function M.mount(host,options)
 		if ready==u.ready then return end
 		local was=u.ready
 		u.ready=ready
-		if u.ult then u.sweep(was==false and ready) end
 		u.cd.Visible=u.ult or not ready
 		u.gl.Visible=not classic and (u.ult or ready)
-		if classic and not u.ult then u.title.Position=px(38,36) end
 		style(u)
 		if was==false and ready and not opt.preview and not Gui.ReducedMotionEnabled then
-			if u.tile then
-				u.tile.BackgroundColor3=accent
-				tween(u.tile,0.42,{BackgroundColor3=ink})
+			u.sc.Scale=1.1
+			tween(u.sc,0.24,{Scale=if u.focus then 1.05 else 1})
+			if classic and not u.ult then
+				-- Ready: the edge catches the accent once, then cools back to glass.
+				u.edge.Color=accent
+				u.edge.Transparency=0
+				TS:Create(u.edge,TweenInfo.new(0.5,Enum.EasingStyle.Quad),{Color=paper,Transparency=if u.focus then GLASS.hot else GLASS.edge}):Play()
 			end
-			u.sc.Scale=if classic then 1.08 else 1.18
-			tween(u.sc,0.28,{Scale=if u.focus then 1.12 else 1})
 		end
 	end
 	local last,trail=1,nil
 	function api:setHealth(value,maximum,instant)
 		local f=math.clamp(value/math.max(maximum,1),0,1)
 		hp.Visible=not opt.preview and (f<1 or opt.hideFull~=true)
-		life.BackgroundTransparency=if f==1 then 0.24 else 0.06
-		life.BackgroundColor3=if f<0.3 then rgb("FF756E") elseif f<0.55 then rgb("FFD486") else rgb("9DE7C2")
+		life.BackgroundTransparency=if f==1 then 0.2 else 0.08
+		life.BackgroundColor3=if f<0.3 then DAMAGE else paper
 		life.Size=UDim2.fromScale(f,1)
-		heal(not instant and f>last)
 		if trail then trail:Cancel() trail=nil end
 		if instant or f>=last or Gui.ReducedMotionEnabled then lost.Size=life.Size else
 			trail=TS:Create(lost,TweenInfo.new(0.3,Enum.EasingStyle.Quad,Enum.EasingDirection.Out,0,false,0.13),{Size=life.Size})
@@ -400,11 +422,13 @@ function M.mount(host,options)
 		last=f
 	end
 	function api:fit(vp,factor)
-		scale.Scale=math.min(factor or 1,math.max(0.1,(vp.X-24)/372))
+		scale.Scale=math.min(factor or 1,math.max(0.1,(vp.X-24)/width))
+		hpScale.Scale=scale.Scale
 	end
 	function api:destroy()
 		if trail then trail:Cancel() end
 		row:Destroy()
+		hp:Destroy()
 	end
 	api:setHealth(1,1,true)
 	for i=1,4 do api:update(i,0) end

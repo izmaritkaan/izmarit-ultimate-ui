@@ -1,6 +1,8 @@
 # Lighting and effects for UI, GUI and GFX
 
 Read after `ref/anti-slop.md` (palette and layers) and before building any glow, shadow, blur, particle or post effect.
+
+Default to none of this. The combat HUD and ordinary menus stay flat: a translucent fill and one thin outline. Use the effects below only for a moment the brief or reference actually shows, such as a reward reveal or a rarity frame, and use one effect per moment. World VFX carries the spectacle in top battlegrounds games; the UI stays quiet.
 Colours always come from the 5-role palette (`anti-slop.md` section 3). A light is a tinted ramp value, never raw neon,
 never `#FFFFFF` glow on `#000000`.
 

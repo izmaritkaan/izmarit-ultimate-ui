@@ -1,7 +1,5 @@
 # Animated title and lobby backgrounds
 
-For the RIFT focus pulse, call the second function returned by RiftSkins.decorate on a change of selection. Reuse one set of streaks across pointer and gamepad events. See [the shop guide](skin-shop.md) for the wiring.
-
 Compose the scene around the first decision. Pick a recognizable game-specific silhouette, frame it away from the controls and reserve a calm strip behind the text. Use original project artwork or an authorized environment. With no artwork the module supplies a moving horizon and light wash. Add a custom motif appropriate to the brief before treating that fallback as final art.
 
 | Direction | Composition and motion | Keep quiet |

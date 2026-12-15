@@ -5,24 +5,28 @@
 --     UIAnimator.Init()
 --     UIAnimator.show(panel) / UIAnimator.hide(panel)     -- panel = CanvasGroup
 -- Tags (CollectionService, add them in Studio's Tag Editor or with AddTag):
---     "UIButton"   any TextButton/ImageButton: hover 1.05, press 0.94, stroke brighter, Shine sweep, sounds
+--     "UIButton"   any TextButton/ImageButton: hover 1.04, press 0.96, stroke brighter, Shine sweep, sounds
 --     "UIAmbient"  a Frame/ImageLabel (NOT a TextButton) with a UIGradient child: slow rotation (rarity frames)
 -- Child names it looks for on a UIButton: UIStroke (any name), "Shine" (a Frame with a UIGradient, ClipsDescendants
 -- on the button, UICorner on the Shine). Never put a UIGradient on a TextButton itself.
--- Hover does not fire on touch; press and Activated sounds do. Sound ids below are EMPTY on purpose: fill verified ids.
+-- Hover reacts only when PreferredInput is KeyboardAndMouse (a touch tap fires MouseEnter without MouseLeave, so the
+-- button would stay enlarged); gamepad selection always focuses. GuiService.ReducedMotionEnabled snaps scale changes
+-- and skips Shine and UIAmbient; fades stay. Sound ids below are EMPTY on purpose: fill verified ids.
 
 local CollectionService = game:GetService("CollectionService")
+local GuiService = game:GetService("GuiService")
 local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local CFG = {
-	startScale = 0.85,
-	hoverScale = 1.05,
-	pressScale = 0.94,
+	startScale = 0.95, -- never from 0: 0.9-0.97 plus fade reads as "arriving", lower reads as "popping"
+	hoverScale = 1.04,
+	pressScale = 0.96,
 	ambientDegPerSec = 25,
-	enter = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
-	exit = TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.In),
+	enter = TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+	exit = TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), -- exits are shorter and never ease-in
 	fade = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 	hover = TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 	press = TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
@@ -69,11 +73,15 @@ local UIAnimator = {}
 function UIAnimator.show(panel: CanvasGroup)
 	generation[panel] = (generation[panel] or 0) + 1
 	local scale = scaleOf(panel)
-	scale.Scale = CFG.startScale
 	panel.GroupTransparency = 1
 	panel.Visible = true
 	play("open")
-	TweenService:Create(scale, CFG.enter, { Scale = 1 }):Play()
+	if GuiService.ReducedMotionEnabled then
+		scale.Scale = 1
+	else
+		scale.Scale = CFG.startScale
+		TweenService:Create(scale, CFG.enter, { Scale = 1 }):Play()
+	end
 	TweenService:Create(panel, CFG.fade, { GroupTransparency = 0 }):Play()
 end
 
@@ -81,8 +89,10 @@ function UIAnimator.hide(panel: CanvasGroup)
 	local id = (generation[panel] or 0) + 1
 	generation[panel] = id
 	play("close")
-	TweenService:Create(scaleOf(panel), CFG.exit, { Scale = CFG.startScale }):Play()
-	local fade = TweenService:Create(panel, CFG.fade, { GroupTransparency = 1 })
+	if not GuiService.ReducedMotionEnabled then
+		TweenService:Create(scaleOf(panel), CFG.exit, { Scale = CFG.startScale }):Play()
+	end
+	local fade = TweenService:Create(panel, CFG.exit, { GroupTransparency = 1 })
 	fade.Completed:Once(function()
 		if generation[panel] == id then -- a newer show() cancels this hide
 			panel.Visible = false
@@ -100,7 +110,11 @@ local function wireButton(btn: GuiButton)
 	local hovering = false
 
 	local function scaleTo(target: number, info: TweenInfo)
-		TweenService:Create(scale, info, { Scale = target }):Play()
+		if GuiService.ReducedMotionEnabled then
+			TweenService:Create(scale, TweenInfo.new(0), { Scale = target }):Play() -- also cancels a running scale tween
+		else
+			TweenService:Create(scale, info, { Scale = target }):Play()
+		end
 	end
 	local function strokeTo(transparency: number)
 		if stroke then
@@ -113,12 +127,16 @@ local function wireButton(btn: GuiButton)
 		scaleTo(CFG.hoverScale, CFG.hover)
 		strokeTo(baseStroke - CFG.strokeBoost)
 		play("hover")
-		if shineGradient then
+		if shineGradient and not GuiService.ReducedMotionEnabled then
 			shineGradient.Offset = Vector2.new(-1, 0)
 			TweenService:Create(shineGradient, CFG.shine, { Offset = Vector2.new(1, 0) }):Play()
 		end
 	end
-	btn.MouseEnter:Connect(focus)
+	btn.MouseEnter:Connect(function()
+		if UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse then
+			focus()
+		end
+	end)
 	btn.SelectionGained:Connect(focus)
 	local function blur()
 		hovering = false
@@ -147,9 +165,12 @@ local function startAmbient()
 	end
 	ambientConnection = RunService.Heartbeat:Connect(function(dt: number)
 		local any = false
+		local still = GuiService.ReducedMotionEnabled
 		for gradient in ambient do
 			if gradient:IsDescendantOf(game) then
-				gradient.Rotation = (gradient.Rotation + CFG.ambientDegPerSec * dt) % 360
+				if not still then
+					gradient.Rotation = (gradient.Rotation + CFG.ambientDegPerSec * dt) % 360
+				end
 				any = true
 			else
 				ambient[gradient] = nil
