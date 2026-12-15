@@ -4,7 +4,7 @@
 
 **A Roblox UI skill for coding agents, with a playable arena demo and editable Luau.**
 
-[Download RIFT](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RIFT.rbxmx) · [Install the skill](#install-the-skill) · [Get the icons](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RiftIcons.rbxmx) · [Release notes](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest)
+[Download RIFT](https://github.com/izmaritkaan/izmarit-ultimate-ui/releases/latest/download/RIFT.rbxmx) · [Install the skill](#install-the-skill) · [Get the icons](https://github.com/izmaritkaan/izmarit-ultimate-ui/releases/latest/download/RiftIcons.rbxmx) · [Release notes](https://github.com/izmaritkaan/izmarit-ultimate-ui/releases/latest)
 
 <img src="media/arena.gif" width="900" alt="RIFT in Roblox Studio, moving from the fighter dropdown to settings, controls and emote slots.">
 
@@ -14,11 +14,11 @@
 
 Izmarit helps a coding agent turn a screenshot, gameplay clip or design brief into a Roblox interface. It covers layout measurements, typography, motion, input and testing. The reference index links to **407 games**. The included RIFT model lets you try the interface without installing an agent.
 
-[Install the skill](#install-the-skill) or [download the compact skill ZIP](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/izmarit-ultimate-ui.zip). The Studio examples are separate downloads.
+[Install the skill](#install-the-skill) or [download the compact skill ZIP](https://github.com/izmaritkaan/izmarit-ultimate-ui/releases/latest/download/izmarit-ultimate-ui.zip). The Studio examples are separate downloads.
 
 ## Try RIFT in Studio
 
-1. Download [RIFT.rbxmx](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RIFT.rbxmx) and open a blank place in Roblox Studio.
+1. Download [RIFT.rbxmx](https://github.com/izmaritkaan/izmarit-ultimate-ui/releases/latest/download/RIFT.rbxmx) and open a blank place in Roblox Studio.
 2. In **Explorer**, right-click **StarterGui**, choose **Insert from File**, and select the model. Check that **RIFT** is directly under **StarterGui**.
 3. Press **Play**. Open **Characters** to change fighters or **Shop** to preview an emote.
 
@@ -32,7 +32,7 @@ The model includes its own icons and client scripts. Use a single copy. The stan
 | **Locker** → **B** | Assign four reactions, then open the wheel |
 | **Backspace** or click outside | Close the active panel |
 
-[Complete arena pack](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RIFT-Arena.zip) includes the model, separate icon module, editable Blender rig, motion keys and preview footage.
+[Complete arena pack](https://github.com/izmaritkaan/izmarit-ultimate-ui/releases/latest/download/RIFT-Arena.zip) includes the model, separate icon module, editable Blender rig, motion keys and preview footage.
 
 ## Inside the arena
 
@@ -58,7 +58,7 @@ The four tiles keep the key, name and countdown in separate positions. At full c
 
 <img src="media/ink-icons.jpg" width="900" alt="Eighteen original vector icons for navigation, controls and gestures.">
 
-For a separate project, insert [RiftIcons.rbxmx](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RiftIcons.rbxmx) under **ReplicatedStorage**. Add a LocalScript to a 44 × 44 button.
+For a separate project, insert [RiftIcons.rbxmx](https://github.com/izmaritkaan/izmarit-ultimate-ui/releases/latest/download/RiftIcons.rbxmx) under **ReplicatedStorage**. Add a LocalScript to a 44 × 44 button.
 
 ```luau
 local Icons = require(game:GetService("ReplicatedStorage"):WaitForChild("RiftIcons"))
@@ -87,7 +87,7 @@ The house style is simple: a flat translucent fill and one thin outline. Sheen, 
 Run this in your project folder with Node.js and npm installed. One command sets up **Codex, Claude Code, Cursor, and Gemini CLI** for that project.
 
 ```sh
-npx --yes skills@1.11.0 add Pembiskaan/izmarit-ultimate-ui -a codex claude-code cursor gemini-cli -y
+npx --yes skills@1.11.0 add izmaritkaan/izmarit-ultimate-ui -a codex claude-code cursor gemini-cli -y
 ```
 
 Start a new agent session in the same project. Try this first.
@@ -100,12 +100,12 @@ Start a new agent session in the same project. Try this first.
 To pick another supported assistant or installation scope, run the interactive [Skills CLI](https://github.com/vercel-labs/skills).
 
 ```sh
-npx --yes skills@1.11.0 add Pembiskaan/izmarit-ultimate-ui
+npx --yes skills@1.11.0 add izmaritkaan/izmarit-ultimate-ui
 ```
 
 Add `-g` to the first command to install across projects. The installer can replace a skill with the same name. Back up any local edits first.
 
-**Without Node.js** — [download the compact skill ZIP](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/izmarit-ultimate-ui.zip) and extract it. For agents that load folder-based skills, copy the entire `izmarit-ultimate-ui` folder to the agent’s skills directory. If your assistant only reads project files, ask it to read [SKILL.md](SKILL.md) first. Assistants without file or skill access cannot install this package.
+**Without Node.js** — [download the compact skill ZIP](https://github.com/izmaritkaan/izmarit-ultimate-ui/releases/latest/download/izmarit-ultimate-ui.zip) and extract it. For agents that load folder-based skills, copy the entire `izmarit-ultimate-ui` folder to the agent’s skills directory. If your assistant only reads project files, ask it to read [SKILL.md](SKILL.md) first. Assistants without file or skill access cannot install this package.
 
 **Python 3.11+** runs the optional local tools. Run these from the folder that contains `SKILL.md`. The project installer places it at `.agents/skills/izmarit-ultimate-ui`.
 
@@ -125,8 +125,8 @@ Direct edits and Play tests require an assistant connected to Roblox Studio thro
 
 | Download | What to try |
 | --- | --- |
-| [AirHUD.rbxmx](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/AirHUD.rbxmx) | **1–3** start cooldowns. **G** spends a full charge. **H** cycles health. **K** changes kits. **I** switches between numbered and icon layouts. |
-| [DuskMenu.rbxmx](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/DuskMenu.rbxmx) | **Icons** opens the gallery. **Pause Motion** freezes the landscape. **Play** closes the menu. |
+| [AirHUD.rbxmx](https://github.com/izmaritkaan/izmarit-ultimate-ui/releases/latest/download/AirHUD.rbxmx) | **1–3** start cooldowns. **G** spends a full charge. **H** cycles health. **K** changes kits. **I** switches between numbered and icon layouts. |
+| [DuskMenu.rbxmx](https://github.com/izmaritkaan/izmarit-ultimate-ui/releases/latest/download/DuskMenu.rbxmx) | **Icons** opens the gallery. **Pause Motion** freezes the landscape. **Play** closes the menu. |
 
 Insert either model under **StarterGui** with **Insert from File**, then press **Play**.
 
