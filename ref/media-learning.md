@@ -11,12 +11,12 @@ Use this workflow without a separate "learn" command from the user. Run it for e
 
 ## Measure each reference
 
-Run from the skill folder. Use a stable non-sensitive project slug such as rift and the same lowercase hyphenated screen as --element on iig_lookup. Keep related states together. Use distinct IDs for crops. Python 3.11+, numpy, opencv-python, Pillow and imageio-ffmpeg are required for full sampling. Use a local environment if necessary.
+Run from the skill folder. Use a stable non-sensitive project slug such as my-game and the same lowercase hyphenated screen as --element on iig_lookup. Keep related states together. Use distinct IDs for crops. Python 3.11+, numpy, opencv-python, Pillow and imageio-ffmpeg are required for full sampling. Use a local environment if necessary.
 
 ```sh
-python -I tools/reference.py scan --project rift --screen main-menu "menu.png" "focus.mp4"
-python -I tools/reference.py scan --project rift --screen main-menu "focus.mp4" --start 1.2 --end 2.5 --focus 120 300 360 74
-python -I tools/reference.py recall --project rift --screen main-menu
+python -I tools/reference.py scan --project my-game --screen main-menu "menu.png" "focus.mp4"
+python -I tools/reference.py scan --project my-game --screen main-menu "focus.mp4" --start 1.2 --end 2.5 --focus 120 300 360 74
+python -I tools/reference.py recall --project my-game --screen main-menu
 ```
 
 Inspect one 900 px sheet per distinct source, in row order. For a repeated file use --cache and recall. Boxes use full source pixels [left, top, width, height]. The sheet is scaled and may have padding. Transparent stills use a dark analysis matte. Candidate rectangles and palette samples include scenery. Verify visually. Do not assume the most common colour is a button fill. Treat cropped HUDs as local groups. If media is only visible in chat, inspect it there, preserve confirmed lessons through iig_lookup and do not fabricate a file, exact pixels or unseen frames.
@@ -40,9 +40,9 @@ Create the review JSON in a temporary directory yourself, with one entry per mea
 - States use ascending zero-based sample indices, optional per-state box and one of visible, idle, hover, focused, pressed, selected, disabled, cooldown, ready, loading, active. Use visible if uncertain. Distinguish cursor overlap from confirmed press. Preserve the full sequence including return to idle. Keep observed time separate from proposed animation settings.
 
 ```sh
-python -I tools/reference.py learn --project rift --screen main-menu --id ID --source "menu.png" --spec "review.json"
-python -I tools/iig_lookup.py --project rift --genre battlegrounds --element main-menu --platform desktop
-python -I tools/reference.py recall --project rift --screen main-menu --id ID
+python -I tools/reference.py learn --project my-game --screen main-menu --id ID --source "menu.png" --spec "review.json"
+python -I tools/iig_lookup.py --project my-game --genre battlegrounds --element main-menu --platform desktop
+python -I tools/reference.py recall --project my-game --screen main-menu --id ID
 ```
 
 The lookup surfaces the latest reviewed record. Select the relevant ID explicitly when multiple states exist. Reuse the original file and ID including any window. --replace corrects a prior review. The archive under ~/.izmarit-ui/references or IZMARIT_UI_HOME/references holds measurements, hashes, vector data and reviewed fields. It does not store media. Keep reviews and temporary sheets outside packages. Only generalize verified findings via --learn. Do not promote unreviewed candidates.
@@ -52,9 +52,9 @@ The lookup surfaces the latest reviewed record. Select the relevant ID explicitl
 Run the geometry audit before export. It checks sibling button collisions, labels crossing icons or key hints, and children extending outside their parent. It checks the base pose and explicit overrides at each sample, using the base box for unobserved components. Inspect intentional overlaps and partial observations visually. Use live text bounds and input tests for final verification.
 
 ```sh
-python -I tools/reference.py audit --project rift --screen main-menu --id ID
-python -I tools/reference.py export --project rift --screen main-menu --id ID --output ReferenceData.luau
-python -I tools/reference.py compare --project rift --screen main-menu --id ID --source "menu.png" --capture "result.png" --frame 0
+python -I tools/reference.py audit --project my-game --screen main-menu --id ID
+python -I tools/reference.py export --project my-game --screen main-menu --id ID --output ReferenceData.luau
+python -I tools/reference.py compare --project my-game --screen main-menu --id ID --source "menu.png" --capture "result.png" --frame 0
 ```
 
 Mount the exported data with `templates/ReferenceControls.luau` using `local layer, nodes = Controls.mount(host, data, actions)`. Use a Frame fitted to the source aspect ratio. Map actions by name to existing client handlers. Omitted actions are inert for previews. Root and nested boxes scale with the host. Replace the old layer on remount. The template supplies editable controls, text, basic styles and line icons. Finish custom materials, fonts, filled silhouettes and observed state transitions in the project. Use the state samples as evidence, never as a trigger for gameplay. Respect reduced motion.

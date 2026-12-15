@@ -23,7 +23,7 @@ Frames were inspected from TSB ([EiCFN4Q3dpc](https://www.youtube.com/watch?v=Ei
 
 The transferable lesson: every surface is a flat translucent fill with at most a thin outline. There are no sheens, gradient strokes, shimmer, glow or textured frames. The spectacle is in the world VFX, and the HUD stays quiet so it never competes with a hit.
 
-In the Rift desktop test, a menu reset moved the ultimate glyph back onto its title. The shop entrance tween also restored an outdated preview position. Check final bounds after both transitions. Verify shortcut clicks over the actual world with default Roblox overlays visible.
+In a desktop menu test, a menu reset moved the ultimate glyph back onto its title. The shop entrance tween also restored an outdated preview position. Check final bounds after both transitions. Verify shortcut clicks over the actual world with default Roblox overlays visible.
 
 ## Other games
 

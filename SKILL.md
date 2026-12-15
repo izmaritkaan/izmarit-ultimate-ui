@@ -23,7 +23,6 @@ Read only the matching route. Preserve existing art direction and input. Reserve
 
 - HUD / skills → `ref/ability-feedback.md`, `templates/InkMarks.luau`. For motion research use `studies/hud-motion.md`.
 - Menu / roster → `ref/menu-motion.md`, `templates/FighterStage.luau`. Fantasy demo → `ref/dusk-kit.md`.
-- Arena HUD, icon pack or emote shop: read `ref/arena-overlay.md` and use `templates/RiftIcons.luau`. For RIFT recall `--project rift --screen arena`. Keep the emote demo free of skins, checkout and health bars. Test every click, both scroll limits, rounded edges and live text bounds at 75/100/135% HUD scale. Use Blender for compact pose keys and check arm clearance before delivery.
 - Shop / UI skins → `ref/skin-shop.md`, `templates/RiftSkins.luau`. Test preview, equip and cancel from both entry points.
 - Typography / colour / polish → `ref/typography-motion.md`, `ref/anti-slop.md`.
 - UI libraries (Vide, Fusion/OnyxUI, spr, Ripple, TopbarPlus, TextPlus, FancyText), theme tokens, spring units, web component ports and the slop-swap table → `ref/ui-kit-craft.md`.
