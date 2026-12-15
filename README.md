@@ -2,17 +2,70 @@
 
 # Izmarit Ultimate UI
 
-**A Roblox UI skill for AI coding agents. Turn a screenshot, gameplay clip or brief into a clean, tested Roblox interface.**
+**A Roblox UI skill for coding agents, with a playable arena demo and editable Luau.**
 
-[Install the skill](#install-the-skill) · [Download the skill ZIP](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/izmarit-ultimate-ui.zip) · [Release notes](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest)
+[Download RIFT](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RIFT.rbxmx) · [Install the skill](#install-the-skill) · [Get the icons](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RiftIcons.rbxmx) · [Release notes](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest)
 
-<img src="media/hud.gif" width="672" alt="AirHUD shows three cooldowns, health falling and recovering, and the ultimate meter reaching MAX.">
+<img src="media/arena.gif" width="900" alt="RIFT in Roblox Studio, moving from the fighter dropdown to settings, controls and emote slots.">
 
-*AirHUD · Recorded in Roblox Studio Play mode with simulated values*
+*RIFT Arena · Recorded in Roblox Studio Play mode*
 
 </div>
 
-Izmarit gives your agent a working method for Roblox UI: study the reference, measure it, build it in Luau and verify it. It covers HUDs, skill bars, menus, shops, typography, motion, input, lighting and interface audio. The reference index links to **407 games**.
+Izmarit helps a coding agent turn a screenshot, gameplay clip or design brief into a Roblox interface. It covers layout measurements, typography, motion, input and testing. The reference index links to **407 games**. The included RIFT model lets you try the interface without installing an agent.
+
+[Install the skill](#install-the-skill) or [download the compact skill ZIP](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/izmarit-ultimate-ui.zip). The Studio examples are separate downloads.
+
+## Try RIFT in Studio
+
+1. Download [RIFT.rbxmx](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RIFT.rbxmx) and open a blank place in Roblox Studio.
+2. In **Explorer**, right-click **StarterGui**, choose **Insert from File**, and select the model. Check that **RIFT** is directly under **StarterGui**.
+3. Press **Play**. Open **Characters** to change fighters or **Shop** to preview an emote.
+
+The model includes its own icons and client scripts. Use a single copy. The standalone demo simulates combat inputs and cooldowns. It has no server combat system, purchases or persistent inventory. The recordings show the same interface connected to a test game.
+
+| Control | Action |
+| --- | --- |
+| **1**, **2**, **3** | Start a move cooldown and build charge |
+| **G** | Spend a full ultimate meter |
+| **M1** | Try the basic attack input |
+| **Locker** → **B** | Assign four reactions, then open the wheel |
+| **Backspace** or click outside | Close the active panel |
+
+[Complete arena pack](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RIFT-Arena.zip) includes the model, separate icon module, editable Blender rig, motion keys and preview footage.
+
+## Inside the arena
+
+### Emote shop
+
+<img src="media/emotes.gif" width="850" alt="A player previews Wave, Victory and Groove on a private avatar copy beside illustrated emote cards.">
+
+Try six gestures on a copy of your avatar. Search by name, mark favorites and assign reactions to the wheel. Prices are illustrative. The preview leaves the live character untouched.
+
+
+
+### Combat HUD
+
+<img src="media/cooldowns.gif" width="640" alt="Three numbered abilities recover independently beside the basic attack tile.">
+
+<img src="media/ultimate.jpg" width="640" alt="The charged Crimson Ruin meter turns red and displays Press G to activate.">
+
+The four tiles keep the key, name and countdown in separate positions. At full charge, the meter replaces the percentage with the activation prompt. The RIFT layout keeps health hidden.
+
+
+
+### Rift Ink · 18 vector icons
+
+<img src="media/ink-icons.jpg" width="900" alt="Eighteen original vector icons for navigation, controls and gestures.">
+
+For a separate project, insert [RiftIcons.rbxmx](https://github.com/Pembiskaan/izmarit-ultimate-ui/releases/latest/download/RiftIcons.rbxmx) under **ReplicatedStorage**. Add a LocalScript to a 44 × 44 button.
+
+```luau
+local Icons = require(game:GetService("ReplicatedStorage"):WaitForChild("RiftIcons"))
+Icons.draw(script.Parent, "Shop", 11, 11, 22)
+```
+
+Edit the [24-unit paths](templates/RiftIcons.luau) to change the silhouettes. No image uploads are required.
 
 ## What the skill covers
 
@@ -85,6 +138,14 @@ Insert either model under **StarterGui** with **Insert from File**, then press *
 Change the ScreenGui’s `Title` and `Subtitle` attributes to customize the heading. [Read the setup guide](ref/dusk-kit.md).
 
 </details>
+
+## Learning from gameplay
+
+Send a screenshot or video and describe what to study. The agent compares it with [earlier studies](studies/INDEX.md), records measured changes and keeps the source media local. A reference alone starts a design review. Ask explicitly to change the game.
+
+> Compare this menu with the last recording. Measure the left and right margins, identify what stays fixed when tabs change, and check whether the selected item survives an empty search.
+
+See the [locker and shop study](studies/locker-shop-motion.md) and [visual review checklist](studies/visual-review.md).
 
 ## Reference workflow
 

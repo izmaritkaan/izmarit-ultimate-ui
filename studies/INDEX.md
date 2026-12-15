@@ -11,3 +11,5 @@ fantasy-menu.md | Armello, Child of Light, Bloodborne | main-menu | rpg | protec
 menu-depth.md | Roblox UI and Bloxburg | main-menu, store, character, settings | simulation rpg fighting | directional bevel and selection-specific actions
 arena.md | ARMS, Hi-Fi Rush, Dead or Alive 6, Hades | main-menu, character, in-game, settings | fighting action | isolate motion, align health to controls, compare poses
 composition-atlas.md | 39 reviewed games | main-menu, in-game, lobby, overlay, character | cross-genre | use ranked atlas rows from the lookup
+visual-review.md | Visual review | menu, illustration, HUD | cross-genre | symmetry, drawing layers and motion evidence
+locker-shop-motion.md | Locker and shop | store, inventory | cross-genre | paired travel and persistent tabs

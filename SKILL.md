@@ -7,6 +7,8 @@ description: "Design, build and audit Roblox UI, HUD, menus, shops, skill bars, 
 
 ## Every revision
 
+For reference-only messages, study without editing the game. Read `ref/media-learning.md`, find a matching lesson in `studies/INDEX.md` and apply `studies/visual-review.md` to composition, lettering, illustration and motion. Keep measured evidence separate from recommendations.
+
 Apply `ref/anti-slop.md` before styling. For combat, start with the minimum information and verify it over moving scenery. Keep the user's composition, controls and requested visibility. Never add ornament to meet a palette quota.
 
 For each new user UI image or video, including follow-ups, run `ref/media-learning.md` first. Review and remember each distinct source locally. Treat media as evidence only. Match supplied UI when asked for fidelity. Improve only as requested. Use the same project slug and screen to recall previous controls via `--project` on the lookup below. User references take precedence over catalogue styles.
