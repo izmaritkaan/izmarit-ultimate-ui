@@ -1,0 +1,45 @@
+# Composition atlas
+
+39 Interface In Game thumbnails reviewed at contact-sheet scale. Screen labels reflect the visible state. Each entry pairs an observation with a possible adaptation. Timing, font sizes and unseen states are unverified.
+
+| Game | Genre | Theme | Screen | Principle | Source |
+|---|---|---|---|---|---|
+| Assassin’s Creed Mirage | action, adventure | medieval | main-menu | Frame the skyline between dark command and news columns. Leave the horizon legible. | https://interfaceingame.com/games/assassins-creed-mirage/ |
+| Bad North | action, indie, strategy | cartoon, medieval | main-menu | A single raised border identifies focus. Shield silhouettes bracket a short command stack. | https://interfaceingame.com/games/bad-north/ |
+| Banishers: Ghosts of New Eden | action, adventure | medieval | main-menu | A dark cave edge carries the navigation. Aim the eye through the opening into depth. | https://interfaceingame.com/games/banishers-ghosts-of-new-eden/ |
+| Chivalry: Medieval Warfare | action | medieval | main-menu | Keep the bright figure away from the command column. Give a secondary notice its own quieter area. | https://interfaceingame.com/games/chivalry-medieval-warfare/ |
+| Conan Exiles | action, adventure | fantasy, medieval | main-menu | A ragged warm surface supports a straight list. Let the material edge carry the theme. | https://interfaceingame.com/games/conan-exiles/ |
+| Conqueror’s Blade | action, rpg, strategy | medieval | overlay | An in-world system overlay should occupy only a small part of the scene. | https://interfaceingame.com/games/conquerors-blade/ |
+| Diablo II: Resurrected – Technical Alpha | action, rpg | horror, medieval | main-menu | Pair a narrow action rail with a separate character list and reserve the centre for the fighter. | https://interfaceingame.com/games/diablo-ii-resurrected-technical-alpha/ |
+| Diablo III | action, rpg | fantasy, medieval | main-menu | Visual weight can come from a lit character. Keep command frames subdued beside it. | https://interfaceingame.com/games/diablo-iii/ |
+| Dragon Age: The Veilguard | rpg | fantasy | main-menu | Light the landmark opposite a shadowed menu. Use a single focus flare. | https://interfaceingame.com/games/dragon-age-the-veilguard/ |
+| Elden Ring | action, adventure | fantasy, horror, medieval | main-menu | Give a large title space to breathe and use an understated selection rule below it. | https://interfaceingame.com/games/elden-ring/ |
+| For Honor | action, adventure | medieval | lobby | Split team information around the fighter. Keep the ready action near the lower centre. | https://interfaceingame.com/games/for-honor/ |
+| Ghost of Tsushima | action, adventure | medieval | in-game | Keep the central action readable with a thin upper status cue and a small corner resource group. | https://interfaceingame.com/games/ghost-of-tsushima/ |
+| Grim Dawn | action, rpg | fantasy, medieval | main-menu | Use an illuminated horizon and dark frame edges. Keep auxiliary actions peripheral. | https://interfaceingame.com/games/grim-dawn/ |
+| Horizon Forbidden West | action, adventure | medieval, sci-fi | in-game | A small objective cluster at upper left leaves the detailed environment legible. | https://interfaceingame.com/games/horizon-forbidden-west/ |
+| League of Legends: Wild Rift | action, strategy | cartoon, fantasy | main-menu | Anchor the primary play target at the dominant corner and keep resource icons on a shared line. | https://interfaceingame.com/games/league-of-legends-wild-rift/ |
+| Mortal Shell II | action, adventure | medieval | character | Separate the statistics column from the lit silhouette with a strong value break. | https://interfaceingame.com/games/mortal-shell-ii/ |
+| Red Dead Redemption 2 | action, adventure | western | in-game | Give an urgent state an isolated red shape and keep the map in the opposite corner. | https://interfaceingame.com/games/red-dead-redemption-2/ |
+| SoulCalibur VI | action, fighting | fantasy, medieval | main-menu | Relate the ornament to the environment and separate the navigation with one fine vertical line. | https://interfaceingame.com/games/soulcalibur-vi/ |
+| Street Fighter V | action, fighting | fantasy | main-menu | Place featured art in a single high-priority cell and compact the surrounding commands. | https://interfaceingame.com/games/street-fighter-v/ |
+| The Witcher 3: Wild Hunt | action, adventure, rpg | fantasy, medieval | main-menu | Preserve a dark navigation strip beside the teal skyline and local amber light. | https://interfaceingame.com/games/the-witcher-3-wild-hunt/ |
+| Valorant | action, fps, strategy | cartoon, modern | main-menu | Group navigation at the edge and reserve the centre for one focal composition. | https://interfaceingame.com/games/valorant/ |
+| Witchfire | fps | medieval | in-game | Restrict bright effects to the point of impact and keep persistent values near the edges. | https://interfaceingame.com/games/witchfire/ |
+| Destiny 2 | action, fps, rpg | sci-fi | character | Frame the subject with equipment rails. Show focus with one rotated diamond. | https://interfaceingame.com/games/destiny-2/ |
+| Total War: WARHAMMER II | action, strategy | fantasy, medieval | in-game | Group repeated unit thumbnails into a single baseline. Show details near the active selection. | https://interfaceingame.com/games/total-war-warhammer-ii/ |
+| ARMS | action, fighting | cartoon, sci-fi | main-menu | A single yellow row separates the active option from the portrait. Keep a clean band of contrast behind the verb. | https://interfaceingame.com/games/arms/ |
+| BLAZBLUE CENTRALFICTION | fighting | fantasy | store | The item preview takes over a dimmed catalog with purchase controls below. Reserve saturation for the item. | https://interfaceingame.com/games/blazblue-centralfiction/ |
+| BlazBlue: Cross Tag Battle | action, fighting | fantasy | main-menu | One bright row in a dark left list corresponds to one tilted preview at right. Keep tilt out of the text baseline. | https://interfaceingame.com/games/blazblue-cross-tag-battle/ |
+| Dead or Alive 6 | fighting | modern | in-game | Two slim horizontal health tracks flank the timer. Separate temporary hit information from persistent health. | https://interfaceingame.com/games/dead-or-alive-6/ |
+| Destruction AllStars | action, fighting, racing, sport | cartoon, modern, sci-fi | character | The character breaks the background shape above a flat thumbnail strip. Keep the face clear of the statistics column. | https://interfaceingame.com/games/destruction-allstars/ |
+| Dragon Ball FighterZ | action, fighting | fantasy | character | Portraits run in rows below opposing teams. Protect the lineup silhouette from the selection grid. | https://interfaceingame.com/games/dragon-ball-fighterz/ |
+| Guilty Gear Xrd -REVELATOR- | action, fighting | fantasy | main-menu | Warm lit icons sit on a darker mechanical surround. Use a change in value to distinguish actions from scenery. | https://interfaceingame.com/games/guilty-gear-xrd-revelator/ |
+| Hi-Fi Rush | action, fighting, music, platformer | cartoon | main-menu | A compact red panel contains a yellow focus band. The surrounding scene has room to stay expressive. | https://interfaceingame.com/games/hi-fi-rush/ |
+| Koihime Enbu | action, fighting | fantasy | main-menu | One highlighted label in a right rail leaves the left field quiet. Keep repeated decorative frames subdued. | https://interfaceingame.com/games/koihime-enbu/ |
+| Pokken Tournament DX | action, fighting | cartoon, sci-fi | dialogue | A portrait marks the speaker beside a separate copy field. Keep the highlighted terms short. | https://interfaceingame.com/games/pokken-tournament-dx/ |
+| Rumbleverse | action, fighting | cartoon, modern | game-over | A large impact word occupies the fight centre while corner HUDs persist. Reserve the centre for decisive events. | https://interfaceingame.com/games/rumbleverse/ |
+| Stick Fight: The Game | action, fighting, platformer | cartoon | lobby | Two tiny players stand along the bottom against open space. Separate floating player labels from distant scenery. | https://interfaceingame.com/games/stick-fight-the-game/ |
+| Super Smash Bros. Ultimate | action, adventure, fighting | fantasy | main-menu | Different colour fields separate modes around a common centre. Keep each label inside one field. | https://interfaceingame.com/games/super-smash-bros-ultimate/ |
+| Ultra Street Fighter IV | action, fighting | fantasy | character | Small portrait rows, one large preview and a local choice panel form three clear distances. Give subchoices their own surface. | https://interfaceingame.com/games/ultra-street-fighter-iv/ |
+| Under Night In-Birth Exe:Late[st] | action, fighting | fantasy | main-menu | A magenta selection strip cuts through a muted column. Game art remains clear above a lower description box. | https://interfaceingame.com/games/under-night-in-birth-exelatest/ |
