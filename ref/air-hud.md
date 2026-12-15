@@ -2,6 +2,10 @@
 
 A self-contained client ModuleScript. The default numbered layout has a translucent mode meter and three action slots. The health bar shares the width of the action group. No action is sent to the server. Supply the game's existing input handlers.
 
+## Motion feedback
+
+A delayed fill tracks recent damage. Healing sweeps once across the remaining health. Crossing 100 percent triggers a second sweep on the charge meter. A numbered move briefly lights up when its cooldown ends. The effect stays inside the existing slot. The button bounds and label anchors stay fixed. Reduced motion and preview mode suppress these cues.
+
 ## Try the sample
 
 Import AirHUD.rbxmx under StarterGui in a blank Studio place. In Play, use 1–3 to simulate cooldowns, G at full charge, H to cycle health, K to switch kits and I to toggle icons. Clicks also work. The demo uses simulated values. Remove the sample controller when integrating a real game.

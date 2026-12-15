@@ -98,6 +98,36 @@ function M.decorate(menu)
 		fade(slash,90,1,0)
 		table.insert(runes,slash)
 	end
+	-- Reuse the same wave and streaks for every navigation event.
+	local ring=plate(sun,"FocusEcho",near(0.5,0.5),near(1,1),white,0,1)
+	Instance.new("UICorner",ring).CornerRadius=UDim.new(0.5,0)
+	local border=Instance.new("UIStroke",ring)
+	border.Thickness=2.5
+	border.Transparency=1
+	local ticks={}
+	for i=1,5 do
+		local mark=plate(sun,"LightCut",near(0.5,0.5),px(0,3),white,-20,1)
+		fade(mark,0,1,0)
+		ticks[i]=mark
+	end
+	local function pulse(t)
+		if not menu.Enabled or Gui.ReducedMotionEnabled then return end
+		ring.Size=near(0.98,0.98)
+		border.Transparency=0.24
+		border.Color=t.paper
+		change(ring,0.62,{Size=near(1.29,1.29)})
+		TS:Create(border,TweenInfo.new(0.55,Enum.EasingStyle.Sine),{Transparency=1}):Play()
+		for i,mark in ticks do
+			local a=math.rad(({158,172,211,311,337})[i])
+			local function radial(d) return near(0.5+d*math.cos(a),0.5+d*math.sin(a)) end
+			mark.Rotation=math.deg(a)
+			mark.Position=radial(0.46)
+			mark.Size=px(38+i*10,if i%2==0 then 2 else 5)
+			mark.BackgroundColor3=t.paper
+			mark.BackgroundTransparency=0.14
+			change(mark,0.42+i*0.036,{Position=radial(0.68+i*0.014),Size=px(4,1),BackgroundTransparency=1})
+		end
+	end
 	local clock=0
 	local con=Run.RenderStepped:Connect(function(dt)
 		if not menu.Enabled or Gui.ReducedMotionEnabled then return end
@@ -123,7 +153,17 @@ function M.decorate(menu)
 		for f,key in tinted do f.BackgroundColor3=t[key] end
 		for i,cut in cuts do cut.BackgroundColor3=if i==2 then t.accent else t.base end
 		if art then field.UIGradient.Color=ColorSequence.new(t.sky,t.low) end
-	end
+	end,pulse
+end
+
+-- Confirm an equipped material without moving its hit rectangle.
+function M.stamp(check)
+	if Gui.ReducedMotionEnabled then return end
+	local scale=check:FindFirstChildOfClass("UIScale") or Instance.new("UIScale",check)
+	scale.Scale=1.55
+	check.Rotation=24
+	change(check,0.28,{Rotation=45})
+	TS:Create(scale,TweenInfo.new(0.32,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Scale=1}):Play()
 end
 
 -- A taper drawn inside the button. This never changes its input rectangle.

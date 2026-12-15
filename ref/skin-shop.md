@@ -4,10 +4,10 @@ Start with `python -I tools/iig_lookup.py --genre battlegrounds --element skin-s
 
 ## Build
 
-1. Mount FighterStage before calling `RiftSkins.decorate(menu)` once. It expects `menu.Print` with Field, Sun and Cut elements. Keep the returned styling function. Pass a theme from `list` and the stage art flag when the view changes. Stop ambient motion when hidden or when reduced motion is enabled.
+1. Mount FighterStage before calling `RiftSkins.decorate(menu)` once. It expects `menu.Print` with Field, Sun and Cut elements. Capture both results with `local apply, pulse = RiftSkins.decorate(menu)`. Call `apply(theme, true)` when the view changes. Call `pulse(theme)` once when the selected row changes. It reuses the ring and streaks and honors reduced motion. Stop ambient motion when hidden or when reduced motion is enabled.
 2. Use `banner(button,w,h)` for the angled navigation focus and `swatch(frame,theme)` for each material sample. The row outline tracks the trial. A check identifies the equipped theme even with colour removed. Give each material a different pattern and preserve the text lane.
-3. Keep the equipped index, trial index and return destination separate. Clone the combat dock once per preview, remove interaction and selection from every cloned button and limit changes to the sample. `dress(dock,theme)` needs Ink and Health.Filigree with Inlay details. Keep the health fill and alert colours independent of the material.
-4. Apply the trial on EQUIP SKIN. On BACK discard it, restore the current theme and return to the originating screen. State that free local choices last for this session. Paid inventory requires a separate server implementation.
+3. Keep the equipped index, trial index and return destination separate. For AirHUD use `AirHUD.mount(host, {preview=true, accent=theme.accent})`. Destroy the old preview before replacing it. For a custom dock, disable interaction and selection on every cloned button. The older `dress(dock,theme)` helper needs Ink and Health.Filigree with Inlay details. Do not call it on AirHUD. Keep the health fill and alert colours independent of the material.
+4. Apply the trial on EQUIP SKIN. After confirming the change, call `RiftSkins.stamp(check)` on the centered, 45-degree check background. Keep the hit target outside the animated object. On BACK discard it, restore the current theme and return to the originating screen. State that free local choices last for this session. Paid inventory requires a separate server implementation.
 
 ## Check in Play
 

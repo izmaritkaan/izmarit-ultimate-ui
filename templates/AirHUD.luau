@@ -211,6 +211,27 @@ function M.mount(host,options)
 	new("UIGradient",{Rotation=90,Color=ColorSequence.new({
 		ColorSequenceKeypoint.new(0,rgb("FFFFFF")),ColorSequenceKeypoint.new(0.55,rgb("F4FFFA")),
 		ColorSequenceKeypoint.new(1,rgb("ABBFC4"))})},life)
+	-- A single sweep per event. No loop or extra render connection.
+	local function sheen(surface)
+		local gloss=frame(surface,"Sweep",0,0,0,0,paper,0.32)
+		gloss.Size=UDim2.fromScale(1,1)
+		gloss.ZIndex=surface.ZIndex+1
+		new("UICorner",{CornerRadius=UDim.new(0.5,0)},gloss)
+		local g=new("UIGradient",{Rotation=18,Offset=Vector2.new(-1.4,0),
+			Transparency=NumberSequence.new({
+				NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.36,1),
+				NumberSequenceKeypoint.new(0.49,0),NumberSequenceKeypoint.new(0.62,1),
+				NumberSequenceKeypoint.new(1,1)})},gloss)
+		local active
+		return function(show)
+			if active then active:Cancel() active=nil end
+			g.Offset=Vector2.new(-1.4,0)
+			if not show or Gui.ReducedMotionEnabled or opt.preview then return end
+			active=TS:Create(g,TweenInfo.new(0.58,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut),{Offset=Vector2.new(1.4,0)})
+			active:Play()
+		end
+	end
+	local heal=sheen(life)
 	local slots={}
 	local api={root=row,health=hp,scale=scale,slots=slots}
 	local accent=opt.accent or rgb("F2ECD9")
@@ -288,6 +309,7 @@ function M.mount(host,options)
 			local track=frame(b,"Progress",0,if classic then 24 else 31,w,if classic then 14 else 5,ink,0.53)
 			new("UIStroke",{Color=ink,Transparency=0.28,Thickness=1},track)
 			u.fill=frame(track,"Fill",0,0,0,5,accent,0.09)
+			u.sweep=sheen(u.fill)
 			if classic then
 				u.fill.BackgroundTransparency=0.35
 			else for _,o in {track,u.fill} do new("UICorner",{CornerRadius=UDim.new(0.5,0)},o) end end
@@ -348,12 +370,17 @@ function M.mount(host,options)
 		if ready==u.ready then return end
 		local was=u.ready
 		u.ready=ready
+		if u.ult then u.sweep(was==false and ready) end
 		u.cd.Visible=u.ult or not ready
 		u.gl.Visible=not classic and (u.ult or ready)
 		if classic and not u.ult then u.title.Position=px(38,36) end
 		style(u)
 		if was==false and ready and not opt.preview and not Gui.ReducedMotionEnabled then
-			u.sc.Scale=1.24
+			if u.tile then
+				u.tile.BackgroundColor3=accent
+				tween(u.tile,0.42,{BackgroundColor3=ink})
+			end
+			u.sc.Scale=if classic then 1.08 else 1.18
 			tween(u.sc,0.28,{Scale=if u.focus then 1.12 else 1})
 		end
 	end
@@ -364,6 +391,7 @@ function M.mount(host,options)
 		life.BackgroundTransparency=if f==1 then 0.24 else 0.06
 		life.BackgroundColor3=if f<0.3 then rgb("FF756E") elseif f<0.55 then rgb("FFD486") else rgb("9DE7C2")
 		life.Size=UDim2.fromScale(f,1)
+		heal(not instant and f>last)
 		if trail then trail:Cancel() trail=nil end
 		if instant or f>=last or Gui.ReducedMotionEnabled then lost.Size=life.Size else
 			trail=TS:Create(lost,TweenInfo.new(0.3,Enum.EasingStyle.Quad,Enum.EasingDirection.Out,0,false,0.13),{Size=life.Size})
